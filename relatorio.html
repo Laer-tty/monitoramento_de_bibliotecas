@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Relatório de Logs</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <section class="section">
+      <div class="container">
+        <div class="is-flex is-justify-content-space-between is-align-items-center mb-5">
+          <h1 class="title is-4 mb-0">Relatório de Alterações</h1>
+
+          <div class="buttons">
+            <a href="index.html" class="button is-light">Voltar</a>
+            <button onclick="limparLogs()" class="button is-danger is-light">Limpar</button>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="table-container">
+            <table class="table is-fullwidth is-striped">
+              <thead>
+                <tr>
+                  <th>Data e Hora</th>
+                  <th>Cabine 1</th>
+                  <th>Cabine 2</th>
+                  <th>Ocorrência Ambiental</th>
+                </tr>
+              </thead>
+              <tbody id="lista-logs"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      const STORAGE_KEY = "logs_biblioteca";
+
+      function carregarLogs() {
+        const logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        const tbody = document.getElementById("lista-logs");
+
+        if (logs.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="4" class="has-text-centered has-text-grey">
+                Nenhum registro encontrado.
+              </td>
+            </tr>`;
+          return;
+        }
+
+        tbody.innerHTML = logs
+          .map((log) => {
+            const corCab1 = log.cabine1 === "Ocupada" ? "is-warning" : "is-success is-light";
+            const corCab2 = log.cabine2 === "Ocupada" ? "is-warning" : "is-success is-light";
+            const corOcorrencia = log.tudoIdeal ? "is-success" : "is-danger";
+
+            return `
+              <tr>
+                <td>${log.dataHora}</td>
+                <td><span class="tag ${corCab1}">${log.cabine1}</span></td>
+                <td><span class="tag ${corCab2}">${log.cabine2}</span></td>
+                <td><span class="tag ${corOcorrencia}">${log.ocorrencia}</span></td>
+              </tr>`;
+          })
+          .join("");
+      }
+
+      function limparLogs() {
+        localStorage.removeItem(STORAGE_KEY);
+        carregarLogs();
+      }
+
+      carregarLogs();
+    </script>
+  </body>
+</html>
