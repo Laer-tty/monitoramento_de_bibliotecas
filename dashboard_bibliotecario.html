@@ -58,38 +58,34 @@
           </div>
           <!-- Painel de alertas -->
           <div class="box mt-5" id="painel-alertas">
-            <h2 class="title is-5 has-text-centered">Alertas do Ambiente</h2>
-
-            <div
-              id="alerta-temperatura"
-              class="notification is-warning"
-              style="display: none"
-            >
-              <span class="icon">
-                <i class="fa-solid fa-temperature-high"></i>
-              </span>
-
-              Temperatura acima do recomendado.
+            <div class="is-flex is-justify-content-space-between is-align-items-center mb-4">
+              <h2 class="title is-5 mb-0">Alertas do Ambiente</h2>
+              <a href="relatorio.html" class="button is-link is-small">
+                <span class="icon">
+                  <i class="fa-solid fa-clock-rotate-left"></i>
+                </span>
+                <span>Ver Relatório de Logs</span>
+              </a>
             </div>
 
-            <div
-              id="alerta-umidade"
-              class="notification is-danger"
-              style="display: none"
-            >
+            <!-- Temperatura e Umidade -->
+            <div id="box-clima" class="notification is-success">
               <span class="icon">
-                <i class="fa-solid fa-droplet"></i>
+                <i id="icone-clima" class="fa-solid fa-circle-check"></i>
               </span>
-
-              Umidade acima do recomendado.
+              <span id="texto-clima">
+                Temperatura e umidade dentro das condições ideais.
+              </span>
             </div>
 
-            <div id="sem-alertas" class="notification is-success">
+            <!-- Ruído -->
+            <div id="box-ruido" class="notification is-success">
               <span class="icon">
-                <i class="fa-solid fa-circle-check"></i>
+                <i id="icone-ruido" class="fa-solid fa-volume-off"></i>
               </span>
-
-              Ambiente dentro das condições ideais.
+              <span id="texto-ruido">
+                Nível de ruído adequado para estudo.
+              </span>
             </div>
           </div>
         </div>
