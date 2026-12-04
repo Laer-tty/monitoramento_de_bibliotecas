@@ -44,16 +44,20 @@ Como benefício adicional, o sistema também busca melhorar a experiência dos u
 - 2 Sensores de movimento PIR
 - 4 LEDs indicadores (2 LEDS verdes e 2 LEDS vermelhos)
 - Sensor DHT11 (temperatura e umidade)
+- Sensor KY-037 (som e ruído)
 
 ## Implementações Realizadas
 
 Atualmente, o sistema possui as seguintes funcionalidades implementadas:
 
-- Detecção de presença utilizando sensores PIR e IR;
+- Detecção de presença utilizando sensores PIR;
+- Detecção de ruído utilizando sensores KY-038;
 - Simulação de duas cabines com monitoramento de ocupação;
 - LEDs indicadores para sinalização visual do estado das cabines;
-- Monitoramento de temperatura e umidade;
-- Geração de alertas quando a umidade ultrapassa os níveis recomendados para a conservação dos livros.
+- Monitoramento de temperatura, umidade e ruído;
+- Geração de alertas quando a umidade e temperatura ultrapassa os níveis recomendados para a conservação dos livros.
+- Geração de alertas quando a biblioteca está muito barulhenta.
+- Geração de relatórios do ambiente.
 
 ## Circuito
 
@@ -107,9 +111,14 @@ Acesse o circuito no Wokwi para visualizar a simulação do projeto.
 
 ### Dashboard do Bibliotecário
 
+Antigo:
 ![Dashboard do bibliotecário](https://github.com/kaillanecmartins/monitoramento_de_bibliotecas/blob/main/img/dashboard_bibliotecario.png)
+Novo:
+![Dashboard do bibliotecário](https://github.com/Laer-tty/monitoramento_de_bibliotecas/blob/a867388ee46c4ae21ec8876f5b07b2d2c969ad57/img/dashboard_bibliotecario_novo.png)
 
-Acesse o [dashboard do projeto](https://monitoramentodebibliotecas.vercel.app/) para acompanhar em tempo real os dados de ocupação e monitoramento ambiental.
+### Relatório
+
+![Relatório](https://github.com/Laer-tty/monitoramento_de_bibliotecas/blob/a867388ee46c4ae21ec8876f5b07b2d2c969ad57/img/relatorio.png)
 
 ## Vídeo de Funcionamento do Sistema
 
@@ -117,8 +126,19 @@ Acesse o [dashboard do projeto](https://monitoramentodebibliotecas.vercel.app/) 
 
 ## Melhorias Futuras
 
+Todas as melhorias futuras indicadas eu fiz, sendo elas:
+
 - Implementar alertas visuais ou notificações para usuários que estiverem gerando excesso de ruído.
-
 - Adicionar um sensor de detecção de ruído para monitoramento do nível sonoro da biblioteca.
-
 - Implementar histórico e geração de relatórios sobre ocupação e condições ambientais.
+
+Para novas melhorias:
+
+- Adicionar um sensor de detecção de fogo para monitorar possível incêndio dentro da biblioteca.
+- Adicionar um sensor de gás para detectar a qualidade do ar e ventilação.
+- Melhorar a página de relatório (adicionar filtros, gráficos e adicionar um método de salvar os registros).
+- Atualizar as cabines (mostrar quanto tempo está ocupada, adicionar métodos para bloquear ou reservar cabine).
+
+## Problemas Encontrados
+
+Durante o desenvolvimento tive apenas um problema, o sensor de presença PIR estava detectando a presença de muito longe e o ambiente frio dificultava o teste, caso aconteça isso uma boa opção é trocar por sensores ultrassônicos.
