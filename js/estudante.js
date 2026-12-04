@@ -33,7 +33,7 @@ function atualizarMapa(id, ocupada) {
 }
 
 conectarMQTT((dados) => {
-  const livre1 = dados.movimento1 != 0;
+  const livre1 = dados.movimento1 != 1;
 
   const livre2 = dados.movimento2 != 1;
 
